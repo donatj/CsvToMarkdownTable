@@ -6,6 +6,8 @@ import csvToMarkdown from "../src/CsvToMarkdown.js";
 
 const require = createRequire(import.meta.url);
 const cjsCsvToMarkdown: typeof csvToMarkdown = require("../lib/CsvToMarkdown.cjs");
+const wideCellWidth = (value: string) =>
+	value.length + (value.match(/[名前]/g)?.length ?? 0);
 
 test.each([
 	["commonjs", 'const csv = require("csv-to-markdown-table");'],
@@ -28,6 +30,28 @@ test.each([
 });
 
 describe("csvToMarkdown", () => {
+	test("uses a custom cell width for pretty output", () => {
+		expect(
+			csvToMarkdown("Name,City\nKenji,名前\nAda,Tokyo", ",", true, {
+				cellWidth: wideCellWidth,
+			}),
+		).toBe(
+			"| Name  | City  | \n|-------|-------| \n| Kenji | 名前  | \n| Ada   | Tokyo | \n",
+		);
+	});
+
+	test("measures escaped cell text only in pretty output", () => {
+		const seen: string[] = [];
+		const cellWidth = (value: string) => {
+			seen.push(value);
+			return value.length;
+		};
+		csvToMarkdown('"a|b"', ",", true, { cellWidth });
+		expect(seen).toContain("a\\|b");
+		seen.length = 0;
+		csvToMarkdown("a", ",", true, { cellWidth, prettyPrint: false });
+		expect(seen).toEqual([]);
+	});
 	test("should pass custom enclosure and escape settings to the parser", () => {
 		expect(
 			csvToMarkdown("'a,b','say !'hi, there!' '", ",", true, {

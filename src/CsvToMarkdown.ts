@@ -22,12 +22,15 @@ export interface CsvToMarkdownOptions {
 	) => string;
 	/** Pads cells to align columns. Defaults to true. */
 	prettyPrint: boolean;
+	/** Measures the width of escaped Markdown cell text. Defaults to string length. */
+	cellWidth: (value: string) => number;
 }
 
 const CsvToMarkdownOptionsDefaults: CsvToMarkdownOptions = {
 	newlineReplacement: "<br>",
 	cellFilter: (value) => value,
 	prettyPrint: true,
+	cellWidth: (value) => value.length,
 };
 
 /**
@@ -75,7 +78,7 @@ export default function csvToMarkdown(
 			}
 			value = value.replace(/(\||\\)/g, "\\$1");
 			maxRowLen[index] = opt.prettyPrint
-				? Math.max(maxRowLen[index] ?? 0, value.length)
+				? Math.max(maxRowLen[index] ?? 0, opt.cellWidth(value))
 				: 0;
 			values[index] = value;
 		});
@@ -109,7 +112,7 @@ export default function csvToMarkdown(
 		maxRowLen.forEach((len, y) => {
 			const row = typeof col[y] == "undefined" ? "" : col[y];
 			const spacing = opt.prettyPrint
-				? Array(len - row.length + 1).join(" ")
+				? Array(len - opt.cellWidth(row) + 1).join(" ")
 				: "";
 			const out = opt.prettyPrint ? `| ${row}${spacing} ` : `|${row}`;
 			if (hasHeader && i === 0) {

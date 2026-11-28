@@ -161,6 +161,19 @@ users can enable `exactOptionalPropertyTypes` to catch this at compile time.
 `false` for compact output with outer pipes and three-dash separators. Spaces
 within cell values are preserved.
 
+`cellWidth` lets you supply a function to measure cell widths in pretty output.
+It receives the escaped Markdown cell text and must return a consistent,
+non-negative integer. It must return zero for an empty string.
+It defaults to JavaScript string length. For example, you can install
+[`string-width`](https://www.npmjs.com/package/string-width) to account for
+wide characters:
+
+```js
+import stringWidth from "string-width";
+
+csvToMarkdown(csv, ",", true, { cellWidth: stringWidth });
+```
+
 Both modes use the same input:
 
 ```js
