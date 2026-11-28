@@ -164,7 +164,9 @@ within cell values are preserved.
 `cellWidth` lets you supply a function to measure cell widths in pretty output.
 It receives the escaped Markdown cell text and must return a consistent,
 non-negative integer. It must return zero for an empty string.
-It defaults to JavaScript string length. For example, you can install
+It defaults to JavaScript string length. Unicode-aware width libraries add
+substantial code. To keep the package small, none is included by default.
+For example, you can install
 [`string-width`](https://www.npmjs.com/package/string-width) to account for
 wide characters:
 
