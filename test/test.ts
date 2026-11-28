@@ -2,12 +2,11 @@ import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
+import stringWidth from "string-width";
 import csvToMarkdown from "../src/CsvToMarkdown.js";
 
 const require = createRequire(import.meta.url);
 const cjsCsvToMarkdown: typeof csvToMarkdown = require("../lib/CsvToMarkdown.cjs");
-const wideCellWidth = (value: string) =>
-	value.length + (value.match(/[名前]/g)?.length ?? 0);
 
 test.each([
 	["commonjs", 'const csv = require("csv-to-markdown-table");'],
@@ -30,10 +29,10 @@ test.each([
 });
 
 describe("csvToMarkdown", () => {
-	test("uses a custom cell width for pretty output", () => {
+	test("aligns Japanese text with a custom cell width", () => {
 		expect(
 			csvToMarkdown("Name,City\nKenji,名前\nAda,Tokyo", ",", true, {
-				cellWidth: wideCellWidth,
+				cellWidth: stringWidth,
 			}),
 		).toBe(
 			"| Name  | City  | \n|-------|-------| \n| Kenji | 名前  | \n| Ada   | Tokyo | \n",
