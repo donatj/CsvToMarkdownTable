@@ -161,9 +161,6 @@ users can enable `exactOptionalPropertyTypes` to catch this at compile time.
 `false` for compact output with outer pipes and three-dash separators. Spaces
 within cell values are preserved.
 
-`cellWidth` lets you supply a function to measure cell widths in pretty output.
-See [Unicode Support](#unicode-support) for details.
-
 Both modes use the same input:
 
 ```js
@@ -197,6 +194,11 @@ With `prettyPrint: false`, only the cell content and table delimiters remain:
 
 Both render as the same table.
 
+`cellWidth` sets how cell widths are measured in pretty output. It defaults to
+JavaScript string length. A custom function receives escaped Markdown cell text.
+It must return a consistent, non-negative integer. It must return zero for an
+empty string.
+
 ## Unicode Support
 
 Pretty output uses JavaScript string length by default. Wide characters, such
@@ -221,8 +223,6 @@ const csv = "Name,City\nKenji,名前\nAda,Tokyo";
 console.log(csvToMarkdown(csv, ",", true, { cellWidth: stringWidth }));
 ```
 
-The width function receives escaped Markdown cell text. It must return a
-consistent, non-negative integer, and return zero for an empty string.
 Display width can vary by font and environment.
 
 ## Distribution Formats
