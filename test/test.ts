@@ -28,6 +28,17 @@ test.each([
 });
 
 describe("csvToMarkdown", () => {
+	test("aligns wide and combined characters in pretty output", () => {
+		expect(
+			csvToMarkdown(
+				"Name,City\nKenji,名前\nAda,Tokyo\nZoë,e\u0301",
+				",",
+				true,
+			),
+		).toBe(
+			"| Name  | City  | \n|-------|-------| \n| Kenji | 名前  | \n| Ada   | Tokyo | \n| Zoë   | e\u0301     | \n",
+		);
+	});
 	test("should pass custom enclosure and escape settings to the parser", () => {
 		expect(
 			csvToMarkdown("'a,b','say !'hi, there!' '", ",", true, {

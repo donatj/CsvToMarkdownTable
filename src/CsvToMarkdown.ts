@@ -6,6 +6,17 @@
  */
 
 import { allValues, enclosure, escape, parse, separator } from "csv-walker";
+import stringWidth from "string-width";
+
+// Preserve the existing sizing of control characters in raw cell values.
+function cellWidth(value: string): number {
+	return stringWidth(
+		Array.from(value, (character) => {
+			const code = character.codePointAt(0)!;
+			return code < 32 || (code >= 127 && code <= 159) ? " " : character;
+		}).join(""),
+	);
+}
 
 export interface CsvToMarkdownOptions {
 	/** Quoted-field enclosure passed to csv-walker when supplied. */
@@ -75,7 +86,7 @@ export default function csvToMarkdown(
 			}
 			value = value.replace(/(\||\\)/g, "\\$1");
 			maxRowLen[index] = opt.prettyPrint
-				? Math.max(maxRowLen[index] ?? 0, value.length)
+				? Math.max(maxRowLen[index] ?? 0, cellWidth(value))
 				: 0;
 			values[index] = value;
 		});
@@ -109,7 +120,7 @@ export default function csvToMarkdown(
 		maxRowLen.forEach((len, y) => {
 			const row = typeof col[y] == "undefined" ? "" : col[y];
 			const spacing = opt.prettyPrint
-				? Array(len - row.length + 1).join(" ")
+				? Array(len - cellWidth(row) + 1).join(" ")
 				: "";
 			const out = opt.prettyPrint ? `| ${row}${spacing} ` : `|${row}`;
 			if (hasHeader && i === 0) {

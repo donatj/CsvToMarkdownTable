@@ -72,6 +72,7 @@
 		"typescript": "^6.0.3"
 	},
 	"dependencies": {
-		"csv-walker": "^0.2.1"
+		"csv-walker": "^0.2.1",
+		"string-width": "^7.2.0"
 	}
 }
