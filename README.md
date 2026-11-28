@@ -162,19 +162,7 @@ users can enable `exactOptionalPropertyTypes` to catch this at compile time.
 within cell values are preserved.
 
 `cellWidth` lets you supply a function to measure cell widths in pretty output.
-It receives the escaped Markdown cell text and must return a consistent,
-non-negative integer. It must return zero for an empty string.
-It defaults to JavaScript string length. Unicode-aware width libraries add
-substantial code. To keep the package small, none is included by default.
-For example, you can install
-[`string-width`](https://www.npmjs.com/package/string-width) to account for
-wide characters:
-
-```js
-import stringWidth from "string-width";
-
-csvToMarkdown(csv, ",", true, { cellWidth: stringWidth });
-```
+See [Unicode Support](#unicode-support) for details.
 
 Both modes use the same input:
 
@@ -208,6 +196,34 @@ With `prettyPrint: false`, only the cell content and table delimiters remain:
 ```
 
 Both render as the same table.
+
+## Unicode Support
+
+Pretty output uses JavaScript string length by default. Wide characters, such
+as Japanese text, may not align in the Markdown source. Unicode-aware width
+libraries add substantial code. To keep the package small, none is included by
+default.
+
+Install [`string-width`](https://www.npmjs.com/package/string-width) to measure
+display widths:
+
+```sh
+npm install string-width
+```
+
+Pass it as the `cellWidth` option:
+
+```js
+import csvToMarkdown from "csv-to-markdown-table";
+import stringWidth from "string-width";
+
+const csv = "Name,City\nKenji,名前\nAda,Tokyo";
+console.log(csvToMarkdown(csv, ",", true, { cellWidth: stringWidth }));
+```
+
+The width function receives escaped Markdown cell text. It must return a
+consistent, non-negative integer, and return zero for an empty string.
+Display width can vary by font and environment.
 
 ## Distribution Formats
 
