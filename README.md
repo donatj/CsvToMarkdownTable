@@ -201,13 +201,11 @@ empty string.
 
 ## Unicode Support
 
-CSV parsing supports Unicode out of the box. No extra library is needed to
-parse or convert Unicode text.
-
-Pretty output uses JavaScript string length by default. Wide characters, such
-as Japanese text, may not align in the Markdown source. A Unicode-aware width
-library can improve alignment. These libraries add substantial code. To keep
-the package small, none is included by default.
+CSV parsing fully supports Unicode. Pretty printing works with Unicode text,
+but its default width calculation may misalign columns in the Markdown source.
+For better alignment across languages, you can use a Unicode-aware width library.
+These libraries add substantial code. To keep the package small, none is included
+by default.
 
 Install [`string-width`](https://www.npmjs.com/package/string-width) to measure
 display widths:
