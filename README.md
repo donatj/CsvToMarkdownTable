@@ -103,6 +103,8 @@ Which displays in markdown as:
 | Ada Lovelace | Mathematician      | London   |
 | Grace Hopper | Computer scientist | New York |
 
+Markdown output escapes pipes and backslashes. Column widths include the added
+backslashes.
 
 ### Options
 
@@ -152,9 +154,6 @@ csvToMarkdown(csv, ",", true, {
   cellFilter: (value, rowIndex) => rowIndex === 0 ? value.toUpperCase() : value,
 });
 ```
-
-Markdown output escapes pipes and backslashes. Column widths include the added
-backslashes.
 
 Supplied options are merged with the defaults. Omit a property to use its default
 value; explicitly setting a property to `undefined` is unsupported. TypeScript
