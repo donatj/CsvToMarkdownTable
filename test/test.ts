@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
+import stringWidth from "string-width";
 import csvToMarkdown from "../src/CsvToMarkdown.js";
 
 const require = createRequire(import.meta.url);
@@ -28,6 +29,28 @@ test.each([
 });
 
 describe("csvToMarkdown", () => {
+	test("aligns Japanese text with a custom cell width", () => {
+		expect(
+			csvToMarkdown("Name,City\nKenji,名前\nAda,Tokyo", ",", true, {
+				cellWidth: stringWidth,
+			}),
+		).toBe(
+			"| Name  | City  | \n|-------|-------| \n| Kenji | 名前  | \n| Ada   | Tokyo | \n",
+		);
+	});
+
+	test("measures escaped cell text only in pretty output", () => {
+		const seen: string[] = [];
+		const cellWidth = (value: string) => {
+			seen.push(value);
+			return value.length;
+		};
+		csvToMarkdown('"a|b"', ",", true, { cellWidth });
+		expect(seen).toContain("a\\|b");
+		seen.length = 0;
+		csvToMarkdown("a", ",", true, { cellWidth, prettyPrint: false });
+		expect(seen).toEqual([]);
+	});
 	test("should pass custom enclosure and escape settings to the parser", () => {
 		expect(
 			csvToMarkdown("'a,b','say !'hi, there!' '", ",", true, {

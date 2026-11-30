@@ -15,6 +15,8 @@ export interface CsvToMarkdownOptions {
     cellFilter: (value: string, rowIndex: number, columnIndex: number) => string;
     /** Pads cells to align columns. Defaults to true. */
     prettyPrint: boolean;
+    /** Measures the width of escaped Markdown cell text. Defaults to string length. */
+    cellWidth: (value: string) => number;
 }
 /**
  * Converts CSV to Markdown Table

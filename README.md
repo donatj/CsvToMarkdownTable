@@ -103,6 +103,8 @@ Which displays in markdown as:
 | Ada Lovelace | Mathematician      | London   |
 | Grace Hopper | Computer scientist | New York |
 
+Markdown output escapes pipes and backslashes. Column widths include the added
+backslashes.
 
 ### Options
 
@@ -194,6 +196,38 @@ With `prettyPrint: false`, only the cell content and table delimiters remain:
 
 Both render as the same table.
 
+`cellWidth` sets how cell widths are measured in pretty output. It defaults to
+JavaScript string length. A custom function receives escaped Markdown cell text.
+It must return a consistent, non-negative integer. It must return zero for an
+empty string.
+
+## Unicode Support
+
+CSV parsing fully supports Unicode. Pretty printing works with Unicode text,
+but its default width calculation may misalign columns in the Markdown source.
+For better alignment across languages, you can use a Unicode-aware width library.
+These libraries add substantial code. To keep the package small, none is included
+by default.
+
+Install [`string-width`](https://www.npmjs.com/package/string-width) to measure
+display widths:
+
+```sh
+npm install string-width
+```
+
+Pass it as the `cellWidth` option:
+
+```js
+import csvToMarkdown from "csv-to-markdown-table";
+import stringWidth from "string-width";
+
+const csv = "Name,City\nKenji,名前\nAda,Tokyo";
+console.log(csvToMarkdown(csv, ",", true, { cellWidth: stringWidth }));
+```
+
+Display width can vary by font and environment.
+
 ## Distribution Formats
 
 This package is distributed in multiple formats:
@@ -212,3 +246,14 @@ The package.json is configured with the appropriate fields to ensure the correct
 - `module`: Points to the ESM build
 - `unpkg`: Points to the minified UMD build
 - `exports`: Provides conditional exports for different environments
+
+## Testing
+
+Install dependencies and run the tests from the project directory:
+
+```sh
+npm ci
+npm test
+```
+
+The test command builds the project before running the tests.
