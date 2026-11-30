@@ -153,6 +153,9 @@ csvToMarkdown(csv, ",", true, {
 });
 ```
 
+Markdown output escapes pipes and backslashes. Column widths include the added
+backslashes.
+
 Supplied options are merged with the defaults. Omit a property to use its default
 value; explicitly setting a property to `undefined` is unsupported. TypeScript
 users can enable `exactOptionalPropertyTypes` to catch this at compile time.
