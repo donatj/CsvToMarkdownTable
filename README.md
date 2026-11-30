@@ -246,3 +246,14 @@ The package.json is configured with the appropriate fields to ensure the correct
 - `module`: Points to the ESM build
 - `unpkg`: Points to the minified UMD build
 - `exports`: Provides conditional exports for different environments
+
+## Testing
+
+Install dependencies and run the tests from the project directory:
+
+```sh
+npm ci
+npm test
+```
+
+The test command builds the project before running the tests.
