@@ -6,6 +6,9 @@ updates:
       interval: quarterly
     versioning-strategy: increase
     groups:
+      oxc:
+        patterns:
+          - "ox*"
       jest:
         patterns:
           - "*jest*"
