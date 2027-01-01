@@ -64,7 +64,7 @@
 		"@types/jest": "^30.0.0",
 		"jest": "^30.5.2",
 		"jest-environment-node": "^30.2.0",
-		"oxfmt": "^0.80.0",
+		"oxfmt": "^0.85.0",
 		"oxlint": "^1.100.0",
 		"rollup": "^4.68.9",
 		"string-width": "^9.0.0",
